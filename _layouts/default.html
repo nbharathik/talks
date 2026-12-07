@@ -97,7 +97,26 @@
     </nav>
 
     <main id="content" class="main-content" role="main">
-      {{ content }}
+      {%- comment -%}
+        A README can contain the marker <!-- slides --> (invisible on GitHub).
+        On the site it is replaced by a preview of the PDF in the same folder.
+      {%- endcomment -%}
+      {%- assign slides_html = '' -%}
+      {%- if content contains '<!-- slides -->' -%}
+        {%- for f in site.static_files -%}
+          {%- if f.extname == '.pdf' -%}
+            {%- assign f_dir = f.path | remove: f.name -%}
+            {%- if f_dir == page.dir -%}
+              {%- capture slides_html -%}
+<h2 id="slides">Slides</h2>
+<iframe src="{{ f.path | relative_url }}#view=FitH" loading="lazy" title="{{ page.title }} slides"></iframe>
+              {%- endcapture -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {{ content | replace: '<!-- slides -->', slides_html }}
 
       <footer class="site-footer">
         <span class="site-footer-owner">Original GitHub repo: <a href="{{ site.repo_url }}/tree/master{{ page.dir }}">{{ site.repo_url | remove: 'https://' }}{% if page.dir != '/' %}{{ page.dir }}{% endif %}</a></span>

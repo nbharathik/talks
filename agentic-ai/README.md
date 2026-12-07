@@ -8,9 +8,7 @@
 
 A talk on what changed with AI agents, what it means for work and the economy, and how to use agents well.
 
-## Slides
-
-<iframe src="agentic-ai.pdf#view=FitH" width="100%" height="600" style="border:1px solid #ddd;" loading="lazy" title="Agentic AI slides"></iframe>
+<!-- slides -->
 
 ## Sections
 
