@@ -1,0 +1,6 @@
+title: Talks
+description: Slides and code from talks by Bharathi K. Nithyanantham
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+repo_url: https://github.com/nbharathik/talks

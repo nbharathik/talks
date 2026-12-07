@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+
+{% seo %}
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <style>
+      /* Small changes on top of the Cayman theme */
+      :root { --navy: #1e3a5f; --navy-light: #2f6497; --line: #e4e7eb; --muted: #606c76; }
+
+      /* Top bar with breadcrumb */
+      .topbar {
+        position: sticky; top: 0; z-index: 10;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        max-width: 70rem; margin: 0 auto; padding: 0 6rem;
+        height: 3rem; display: flex; align-items: center; justify-content: space-between;
+        font-size: 0.95rem;
+      }
+      .topbar a { color: var(--muted); text-decoration: none; }
+      .topbar a:hover { color: var(--navy); }
+      .topbar .sep { color: #c3c8cf; margin: 0 0.4rem; }
+      .topbar .current { color: #1f2328; font-weight: 700; }
+
+      /* Blue headings and links */
+      .main-content h1, .main-content h2, .main-content h3,
+      .main-content h4, .main-content h5, .main-content h6 { color: var(--navy); }
+      .main-content > h1:first-child {
+        font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em;
+        margin: 1.5rem 0 0.5rem;
+      }
+      .main-content a { color: var(--navy-light); }
+
+      /* Section headings: bold, with a line and a short blue accent */
+      .main-content h2 {
+        position: relative;
+        margin: 2.5rem 0 1.25rem;
+        padding-bottom: 0.5rem;
+        font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em;
+        border-bottom: 1px solid var(--line);
+      }
+      .main-content h2::after {
+        content: ""; position: absolute; left: 0; bottom: -2px;
+        width: 2.5rem; height: 3px; border-radius: 2px;
+        background: var(--navy-light);
+      }
+      .main-content h3 { font-weight: 700; }
+
+      /* Bigger slide preview that keeps the slide shape */
+      .main-content iframe {
+        display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+        border: 1px solid var(--line) !important; border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      /* Slightly wider page so text and slides share one width */
+      .main-content { max-width: 70rem; }
+
+      .site-footer { color: var(--muted); }
+
+      @media screen and (min-width: 42em) and (max-width: 64em) {
+        .topbar-inner { padding: 0 4rem; }
+      }
+      @media screen and (max-width: 42em) {
+        .topbar-inner { padding: 0 1rem; }
+        .main-content iframe { aspect-ratio: 4 / 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <a id="skip-to-content" href="#content">Skip to the content.</a>
+
+    <nav class="topbar" aria-label="Breadcrumb">
+      <div class="topbar-inner">
+        <span>
+          {% if page.url == '/' %}
+            <span class="current">{{ site.title }}</span>
+          {% else %}
+            {% assign parent = page.url | split: '/' | pop | join: '/' | append: '/' %}
+            {% assign parent_page = site.pages | where: "url", parent | first %}
+            <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+            {% if parent != '/' %}<span class="sep">/</span><a href="{{ parent | relative_url }}">{{ parent_page.title | default: parent }}</a>{% endif %}
+            <span class="sep">/</span><span class="current">{{ page.title }}</span>
+          {% endif %}
+        </span>
+        <a href="{{ site.repo_url }}">GitHub</a>
+      </div>
+    </nav>
+
+    <main id="content" class="main-content" role="main">
+      {{ content }}
+
+      <footer class="site-footer">
+        <span class="site-footer-owner">Original GitHub repo: <a href="{{ site.repo_url }}/tree/master{{ page.dir }}">{{ site.repo_url | remove: 'https://' }}{% if page.dir != '/' %}{{ page.dir }}{% endif %}</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
