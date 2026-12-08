@@ -1,6 +1,8 @@
 # Agentic AI
 
-*Bharathi K. Nithyanantham (MDS Lab, 2026)*
+*Bharathi K. Nithyanantham, MDS Lab*
+
+<p class="talk-date">Dec 2026</p>
 
 [![View slides (PDF)](https://img.shields.io/badge/View-slides%20(PDF)-1e3a5f?style=for-the-badge)](agentic-ai.pdf)
 [![Download PowerPoint](https://img.shields.io/badge/Download-PowerPoint-c55a11?style=for-the-badge)](agentic-ai.pptx)
